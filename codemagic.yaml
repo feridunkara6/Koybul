@@ -58,14 +58,26 @@ workflows:
         script: find . -name "Podfile" -execdir pod install \;
       - name: iOS derleme (imzalı IPA)
         script: |
-          flutter build ipa --release \
+          # TEŞHİS DERSİ (2026-12-30, derleme #44): özet çıktı asıl hatayı
+          # saklayabiliyor. Ayrıntılı çıktı dosyaya yazılır; derleme düşerse
+          # yalnız HATA satırları ekrana basılır — tek ekran görüntüsüyle
+          # sebep okunur, ikinci bir deneme turu gerekmez.
+          if ! flutter build ipa --release \
             --build-name=1.0.0 \
             --build-number=$BUILD_NUMBER \
             --dart-define=API_BASE_URL="$API_BASE_URL" \
             --dart-define=FLAVOR="$FLAVOR" \
             --dart-define=MAPBOX_ACCESS_TOKEN=$MAPBOX_ACCESS_TOKEN \
             --dart-define=SENTRY_DSN_MOBILE=$SENTRY_DSN_MOBILE \
-            --export-options-plist=/Users/builder/export_options.plist
+            --export-options-plist=/Users/builder/export_options.plist \
+            --verbose > /tmp/flutter_build_verbose.log 2>&1; then
+            echo "=== DERLEME BAŞARISIZ — hata satırları ==="
+            grep -n -E "error:|\(Xcode\):|ARCHIVE FAILED|EXPORT FAILED|build commands failed|[Pp]rovisioning|Code Sign|Encountered error" \
+              /tmp/flutter_build_verbose.log | tail -120
+            exit 1
+          fi
+          echo "=== DERLEME BAŞARILI ==="
+          ls -lh build/ios/ipa/*.ipa
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log

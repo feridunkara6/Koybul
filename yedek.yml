@@ -1,0 +1,96 @@
+name: yedek
+
+# GECELİK VERİTABANI YEDEĞİ (kurucu onayı 2026-11-10, 0 TL çözüm).
+#
+# NE YAPAR: Her gece Supabase veritabanının (public şeması = tüm uygulama
+# verisi; kimlik Firebase'de olduğu için auth şemasında veri yok) kopyasını
+# alır, AES-256 ile şifreler ve GitHub'da 30 gün saklar.
+#
+# NEDEN: Ücretsiz Supabase planında otomatik yedek yok. Veritabanı bozulursa
+# ~2.074 konum + tüm kullanıcı katkıları geri getirilemezdi. Bu iş o sigortadır.
+#
+# GEREKLİ GİZLİ ANAHTARLAR (GitHub > Settings > Secrets and variables >
+# Actions > New repository secret):
+#   SUPABASE_DB_URL  Veritabanı bağlantı adresi (postgresql://... ile başlar).
+#                    En kolayı: Render > dockly-proje > Environment'taki
+#                    DATABASE_URL değerinin aynısı. Bağlantı hatası verirse
+#                    Supabase > Connect > "Session pooler" URI'si kullanılır
+#                    (GitHub makineleri IPv6 konuşamaz; pooler IPv4'tür).
+#   YEDEK_SIFRESI    Senin uyduracağın uzun bir parola. ⚠️ BU PAROLA
+#                    KAYBOLURSA YEDEKLER AÇILAMAZ — güvenli bir yere yaz.
+#
+# ELLE TEST: GitHub > Actions > yedek > "Run workflow" > yeşil bitince
+# çalıştırmanın sayfasında "Artifacts" altında koybul-yedek-... görünür.
+#
+# GERİ YÜKLEME (felaket günü): yedek dosyası indirilir, şifre çözülür ve
+# pg_restore ile boş veritabanına yüklenir:
+#   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in koybul-GUN.dump.enc \
+#     -out koybul.dump -pass pass:SENIN_PAROLAN
+#   pg_restore --no-owner --no-privileges -d "HEDEF_DB_URL" koybul.dump
+# (O gün geldiğinde adım adım birlikte yaparız — tek başına uğraşma.)
+#
+# NOT: Bu iş kırmızı olursa api/security/mobile yeşillerini ETKİLEMEZ ama
+# Actions sekmesinde görünür ve GitHub e-posta atar — görmezden gelme, söyle.
+
+on:
+  schedule:
+    - cron: '41 0 * * *' # her gece 00:41 UTC = Türkiye 03:41
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  yedek:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gizli anahtar kontrolü
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          YEDEK_SIFRESI: ${{ secrets.YEDEK_SIFRESI }}
+        run: |
+          eksik=0
+          [ -z "$DB_URL" ] && echo "::error::SUPABASE_DB_URL secret'ı eksik." && eksik=1
+          [ -z "$YEDEK_SIFRESI" ] && echo "::error::YEDEK_SIFRESI secret'ı eksik." && eksik=1
+          [ "$eksik" -eq 1 ] && echo "Settings > Secrets and variables > Actions'tan ekle." && exit 1
+          echo "Anahtarlar tanımlı."
+
+      # Supabase'in Postgres sürümü GitHub makinesindekinden yeni olabilir;
+      # pg_dump sunucudan ESKİ olamaz. PGDG deposundan 17 kurulur.
+      - name: pg_dump 17 kur
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] \
+            https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Yedek al ve şifrele
+        id: dump
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          YEDEK_SIFRESI: ${{ secrets.YEDEK_SIFRESI }}
+        run: |
+          set -euo pipefail
+          GUN="$(date -u +%F)"
+          echo "gun=$GUN" >> "$GITHUB_OUTPUT"
+          # -n public: uygulama verisinin tamamı; Supabase'in kendi sistem
+          # şemaları (izin tuzakları) dışarıda kalır. --no-owner/--no-privileges:
+          # geri yükleme hedef sunucudaki rol adlarına takılmasın.
+          /usr/lib/postgresql/17/bin/pg_dump "$DB_URL" -Fc -n public \
+            --no-owner --no-privileges -f "koybul-$GUN.dump"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+            -in "koybul-$GUN.dump" -out "koybul-$GUN.dump.enc" -pass env:YEDEK_SIFRESI
+          rm "koybul-$GUN.dump"
+          ls -lh "koybul-$GUN.dump.enc"
+
+      - name: Yedeği sakla (30 gün)
+        uses: actions/upload-artifact@v4
+        with:
+          name: koybul-yedek-${{ steps.dump.outputs.gun }}
+          path: '*.dump.enc'
+          retention-days: 30
+          if-no-files-found: error

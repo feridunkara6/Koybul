@@ -37,8 +37,23 @@ target 'Runner' do
   end
 end
 
+# Uygulamanın tabanı (yukarıdaki `platform :ios` ile AYNI olmalı).
+MIN_IOS = '15.0'
+
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    # DERLEME DERSİ (2026-12-30, Codemagic derleme #44): yeni Xcode,
+    # desteklediği aralığın (15.0+) altında hedefi olan kütüphaneyi
+    # "Target Integrity" hatasıyla daha derleme başlamadan reddediyor.
+    # Kütüphaneler kendi eski hedefleriyle (iOS 9-14) geliyordu → arşiv 6
+    # saniyede düşüyordu. Tabanın altındaki her hedef tabana yükseltilir;
+    # tabandan YÜKSEK hedef isteyen kütüphaneye dokunulmaz.
+    target.build_configurations.each do |config|
+      current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if current.nil? || Gem::Version.new(current) < Gem::Version.new(MIN_IOS)
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = MIN_IOS
+      end
+    end
   end
 end
