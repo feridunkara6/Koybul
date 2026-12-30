@@ -25,7 +25,14 @@ workflows:
       app_store_connect: moorira-asc-key
     environment:
       flutter: 3.27.4
-      xcode: latest
+      # XCODE SABİT (ÇÖKME DERSİ 2026-12-30, derleme #46): `latest` sessizce
+      # Xcode 27'ye geçmişti. Flutter belgesi açık: UIScene yaşam döngüsünü
+      # benimsememiş Flutter uygulaması Xcode 27 (iOS 27 SDK) ile derlenirse
+      # AÇILIŞTA ÇÖKER — bizim Flutter 3.27 bunu desteklemiyor (destek 3.38+).
+      # Uygulamanın en son sorunsuz çalıştığı araç ailesine (Xcode 26) sabitlendi;
+      # sürüm bir daha kendiliğinden değişmez. Xcode 27'ye geçiş, Flutter
+      # yükseltmesi + UIScene geçişiyle birlikte AYRI ve planlı bir iştir.
+      xcode: 26.4
       cocoapods: default
       ios_signing:
         distribution_type: app_store
