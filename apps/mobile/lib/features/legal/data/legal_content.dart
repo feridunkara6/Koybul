@@ -8,11 +8,15 @@
 /// daha risklidir — yanlış çevrilmiş bir hak beyanı kaptanı da bizi de
 /// yanıltır. Türkçe metin KVKK açısından geçerli olan metindir.
 ///
-/// DOLDURULACAK İKİ ALAN — yayından ÖNCE: [kLegalEntity] (veri sorumlusunun
-/// resmî unvanı) ve [kLegalAddress] (tebligat adresi). KVKK aydınlatma metni
-/// veri sorumlusunun kimliğini içermek zorundadır; bu iki sabit boş kaldığı
-/// sürece metin eksiktir. [kLegalContact] adresinin de gerçekten okunan bir
-/// posta kutusu olması gerekir — başvuru yolu budur.
+/// VERİ SORUMLUSU KİMLİĞİ (kurucu kararı 2026-12-30): metinlerde her yerde
+/// marka adı "Koybul" kullanılır; kişi adı/şirket unvanı geçmez, adres il
+/// düzeyindedir (İstanbul). Kurucuya bildirilen bilinçli risk: KVKK
+/// aydınlatma metni normalde gerçek/tüzel kişinin kimliğini ister — marka
+/// adı bu şartı tam karşılamaz. Şirket kurulduğunda veya karar değişirse
+/// yalnızca [kLegalEntity] ve [kLegalAddress] güncellenir, başka hiçbir yer
+/// elle değişmez (metinler bu sabitlerden beslenir). [kLegalContact]
+/// adresinin gerçekten okunan bir posta kutusu olması gerekir — başvuru
+/// yolu budur.
 library;
 
 import 'package:dockly_ui/dockly_ui.dart';
@@ -20,17 +24,17 @@ import 'package:dockly_ui/dockly_ui.dart';
 import '../../../core/l10n/app_locale.dart';
 import '../domain/legal_doc.dart';
 
-/// Veri sorumlusunun resmî unvanı. YAYINDAN ÖNCE gerçek unvanla değiştirilir.
+/// Veri sorumlusu adı (kurucu kararı 2026-12-30: marka adı kullanılır).
 const String kLegalEntity = 'Koybul';
 
-/// Tebligat adresi. YAYINDAN ÖNCE doldurulur.
-const String kLegalAddress = 'Türkiye';
+/// Tebligat/iletişim adresi (kurucu kararı 2026-12-30: il düzeyi).
+const String kLegalAddress = 'İstanbul, Türkiye';
 
 /// Başvuru ve iletişim adresi. Gerçekten okunan bir kutu olmalıdır.
 const String kLegalContact = 'destek@koybul.com';
 
 /// Metinlerin yürürlük tarihi — içerik her değiştiğinde elle güncellenir.
-const String kLegalUpdated = '2026-08-11';
+const String kLegalUpdated = '2026-12-30';
 
 /// Belge kimliği + ikonu (dilden bağımsız; sıra listede görünen sıradır).
 class _Doc {

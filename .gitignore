@@ -6,3 +6,22 @@ coverage/
 !.env.example
 *.log
 .DS_Store
+
+# ─────────────────────────────────────────────────────────────────────
+# GİZLİ ANAHTARLAR — DEPOYA ASLA GİRMEZ (bu depo HERKESE AÇIK).
+# Olay (2026-12-30): Firebase yönetici anahtarı ve Apple .p8 anahtarı
+# proje klasöründe durduğu için "hepsini commit et" ile commit'e girdi;
+# GitHub push'u son anda engelledi. Bu kurallar aynı kazayı kalıcı olarak
+# önler: aşağıdaki türler klasöre düşse bile GitHub Desktop'ta GÖRÜNMEZ.
+# Bu dosyaların yeri proje klasörü DEĞİLDİR (Belgeler/koybul-ozel).
+# ─────────────────────────────────────────────────────────────────────
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*adminsdk*.json
+*service-account*.json
+
+# Büyük arşivler ve sohbetten inen çalışma kopyaları depoya girmez.
+*.zip
+Claude outputs/

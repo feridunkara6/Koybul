@@ -1,8 +1,11 @@
 name: web-preview
 
 # YAKINDA MODU (kurucu kararı 2026-11-10): internet sitesi YAYINA KAPALI.
-# koybul.com yalnız tek sayfalık "Koybul — Yakında" sayfasını servis eder;
-# uygulama webden ve keşif sitesi yayında DEĞİLDİR.
+# koybul.com yalnız "Koybul — Yakında" sayfasını ve App Store'un şart
+# koştuğu iki sayfayı servis eder: /destek/ (destek adresi) ve /yasal/
+# (gizlilik politikası). (App Store eki: kurucu onayı 2026-12-30 — bu iki
+# sayfa olmadan App Store başvurusundaki Support URL ve Privacy Policy URL
+# alanları boş kalırdı.) Keşif sitesi ve web uygulaması yayında DEĞİLDİR.
 #
 # GERİ AÇMAK İÇİN: bu dosyayı git geçmişindeki WEB-1 sürümüne döndürmek
 # yeterli (keşif sitesi kökte + uygulama /app altında) — site dosyaları
@@ -32,7 +35,11 @@ jobs:
       - name: Yakında sayfasını hazırla
         run: |
           mkdir -p dist
-          cp apps/web/yakinda/index.html dist/index.html
+          # index + /destek/ + /yasal/ (App Store şartı) birlikte kopyalanır.
+          cp -r apps/web/yakinda/. dist/
+          # destek/yasal sayfaları sitenin ortak stilini kullanır.
+          mkdir -p dist/assets
+          cp apps/web/site/assets/koybul.css dist/assets/koybul.css
           # Eski sitenin/uygulamanın bilinen yolları da yakında sayfasına
           # düşsün (boş 404 yerine marka görünür).
           cp apps/web/yakinda/index.html dist/404.html
