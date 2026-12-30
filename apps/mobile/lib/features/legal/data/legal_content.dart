@@ -98,7 +98,8 @@ const Map<String, LegalText> _tr = <String, LegalText>{
     sections: <LegalSection>[
       LegalSection(heading: 'Kısaca', paragraphs: <String>[
         'Koybul hesap açmadan kullanılabilir. Hesap açmazsan sana ait hiçbir kişisel veri sunucumuzda saklanmaz.',
-        'Teknenin bilgileri, seyir defterin, favorilerin, kayıtlı rotaların ve bakım kayıtların YALNIZCA telefonunda durur. Bunlar bize hiç gönderilmez.',
+        'Seyir defterin, bakım ve yakıt kayıtların, favori yerlerin, kendi kayıtlı rotaların ve tekne fotoğrafın YALNIZCA telefonunda durur. Bunlar bize hiç gönderilmez.',
+        'Toplulukta neyi paylaşacağına sen karar verirsin. Paylaşmayı seçtiklerin (sorular, rotalar, seyirler, tekne kartı gibi) sunucumuzda saklanır ve diğer kullanıcılara görünür.',
         'Verini satmıyoruz, reklam için kullanmıyoruz ve reklam takip araçları kullanmıyoruz.',
       ]),
       LegalSection(heading: 'Hesap açmadan kullanırken', paragraphs: <String>[
@@ -107,9 +108,15 @@ const Map<String, LegalText> _tr = <String, LegalText>{
       ]),
       LegalSection(heading: 'Hesap açarsan işlenen veriler', paragraphs: <String>[
         '· E-posta adresin ve hesap kimliğin. Girişi Google, Apple ya da e-posta+şifre ile yapabilirsin. E-posta ile girişte şifreni Google Firebase kimlik doğrulama servisi işler; şifren bizim sunucumuza HİÇ gönderilmez ve bizde saklanmaz.',
-        '· Görünen adın. Varsayılan olarak "Kaptan" ve kısa bir numaradır; istersen değiştirebilirsin. Yazdığın notların ve yorumların yanında herkese görünür.',
+        '· Görünen adın. Varsayılan olarak "Kaptan" ve kısa bir numaradır; istersen değiştirebilirsin. Paylaştığın her içeriğin yanında ve profilinde herkese görünür.',
+        '· Profil bilgilerin: istersen yazdığın kısa tanıtım ve denizcilik deneyimin (yıl). Profilin diğer üyelere görünür.',
         '· Yazdığın kaptan notları, yorumlar, doluluk bildirimleri ve bunların tarihleri.',
         '· Katkı puanların, seviyen ve rozetlerin.',
+        '· Toplulukta paylaştıkların: sorular ve cevaplar, paylaştığın rotalar ve seyirler (başlangıç ve varış adı, mesafe, süre, tarih), kurduğun ya da kaydolduğun buluşmalar. Bunlar diğer kullanıcılara görünür.',
+        '· Sosyal bağlantıların: takip ettiğin kaptanlar, favorilediğin tekneler, beğenilerin ve engellediğin kullanıcılar. Engelleme listen yalnızca sana görünür.',
+        '· Tekne kartın — yalnızca Marinam\'a katılırsan: teknenin adı, tipi, boyu, markası, modeli, yapım yılı, bağlı olduğu marina ve yazarsan hikâyesi. Adının listede görünüp görünmeyeceğini ve teknik bilgilerin paylaşılıp paylaşılmayacağını ayrı ayrı sen seçersin.',
+        '· Bildirimlere izin verirsen: cihazının bildirim anahtarı, işletim sistemi ve uygulama sürümü, dil ayarın ve bildirim tercihlerin.',
+        '· Koybul Premium satın alırsan: Apple\'ın ilettiği işlem kimliği, ürün ve bitiş tarihi. Kart ya da ödeme bilgilerin bize HİÇ gelmez; ödemeyi Apple işler.',
         '· Oturum kayıtları: giriş yaptığın cihazın türü, IP adresi ve giriş zamanı. Bunlar hesabını çalınmaya karşı korumak içindir.',
       ]),
       LegalSection(heading: 'Konum verisi', paragraphs: <String>[
@@ -119,11 +126,10 @@ const Map<String, LegalText> _tr = <String, LegalText>{
         'Sürekli konum takibi YOKTUR. Uygulama kapalıyken ya da arka planda konumunu izlemez.',
       ]),
       LegalSection(heading: 'Telefonunda kalan, bize gelmeyen veriler', paragraphs: <String>[
-        '· Tekne bilgilerin (boy, su çekimi, marka, tip)',
+        '· Tekne fotoğrafın ve su çekimi bilgin; Marinam\'a katılmadığın sürece teknenin diğer bilgileri de',
         '· Seyir defteri notların ve seyir kayıtların',
-        '· Favori yerlerin ve kayıtlı rotaların',
-        '· Tekne bakım kayıtların ve kontrol listelerin',
-        '· Dil tercihin',
+        '· Favori yerlerin ve kendi kayıtlı rotaların',
+        '· Bakım ve yakıt kayıtların, kontrol listelerin',
         'Bu veriler telefonundan silinirse geri getirilemez; bizde bir kopyası yoktur.',
       ]),
       LegalSection(heading: 'Verinin paylaşıldığı taraflar', paragraphs: <String>[
@@ -131,19 +137,22 @@ const Map<String, LegalText> _tr = <String, LegalText>{
         '· Mapbox: harita görüntüsünü telefonuna doğrudan gönderir; bu sırada IP adresini ve haritada baktığın bölgeyi görür.',
         '· MET Norway (Norveç Meteoroloji Enstitüsü): hava tahminini sağlar. İsteği bizim sunucumuz yapar ve koordinatı yaklaşık 1 kilometreye yuvarlar; senin kimliğin gönderilmez.',
         '· OpenStreetMap ve OpenSeaMap: yalnızca tarayıcı sürümünde harita ve deniz işaretleri katmanını sağlar; bu sırada IP adresini ve baktığın bölgeyi görürler.',
+        '· Google (Firebase Cloud Messaging) ve Apple (bildirim servisi): izin verdiysen bildirimleri cihazına iletir.',
+        '· Apple (App Store): abonelik ödemesini işler ve abonelik durumunu bize bildirir.',
+        '· Sentry: uygulama çökerse teknik hata raporunu alır. Rapora adın, e-postan ya da konumun eklenmez.',
         '· Sunucu ve veritabanı barındırma hizmetleri.',
         'Bunun dışında hiçbir üçüncü tarafla veri paylaşılmaz. Yasal bir zorunluluk doğarsa yalnızca istenen ölçüde paylaşılır.',
       ]),
       LegalSection(heading: 'Ne kadar süre saklanır', paragraphs: <String>[
         'Hesap verilerin, hesabın açık kaldığı sürece saklanır.',
-        'Yazdığın notlar ve yorumlar, sen silmediğin sürece yayında kalır. Bazı not türleri (güncel durum gibi) kendiliğinden süresi dolar ve görünmez olur.',
+        'Yazdığın notlar, yorumlar ve toplulukta paylaştığın diğer içerikler, sen silmediğin sürece yayında kalır. Bazı not türleri (güncel durum gibi) kendiliğinden süresi dolar ve görünmez olur.',
         'Erişim kayıtları (IP adresi ve istek zamanı) hizmetin işletilmesi ve kötüye kullanımın tespiti için tutulur.',
         'GÜVENLİK DENETİM KAYITLARI: hesapla ilgili önemli işlemler (giriş, yetki değişikliği, hesap silme) ayrı bir denetim kaydına yazılır ve bu kayıt IP adresini içerir. Bu kayıtlar, kötüye kullanımın araştırılabilmesi ve yasal yükümlülükler sebebiyle hesap silindikten SONRA da saklanır. Silinmelerini talep edebilirsin; talebini kanunun izin verdiği ölçüde değerlendiririz.',
       ]),
       LegalSection(heading: 'Hakların ve hesabını silme', paragraphs: <String>[
         'Uygulama içinden hesabını istediğin an silebilirsin: Profil sekmesi, Hesap bölümü, "Hesabımı sil".',
         'Hesabını sildiğinde kimlik bilgilerin kaldırılır ve tüm cihazlardaki oturumların kapatılır. Güvenlik denetim kayıtları (işlem zamanı ve IP adresi) yukarıda anlatıldığı gibi saklanmaya devam eder.',
-        'Daha önce yazdığın notlar ve yorumlar, başka kaptanların güvenliği için yayında kalabilir; ancak seninle bağlantısı kesilir. Bir notun tamamen silinmesini istiyorsan silmeden önce kendin kaldırabilir ya da bize yazabilirsin.',
+        'Daha önce yazdığın notlar, yorumlar, sorular, cevaplar ve paylaştığın rotalar, başka kaptanların güvenliği ve bilgisi için yayında kalabilir; ancak seninle bağlantısı kesilir. Bir içeriğin tamamen silinmesini istiyorsan hesabını silmeden önce kendin kaldırabilir ya da bize yazabilirsin.',
         'Kişisel verilerine erişmek, düzeltilmesini ya da silinmesini istemek için: $kLegalContact',
       ]),
       LegalSection(heading: 'Çocuklar', paragraphs: <String>[
@@ -165,10 +174,12 @@ const Map<String, LegalText> _tr = <String, LegalText>{
         'İletişim: $kLegalContact',
       ]),
       LegalSection(heading: 'İşlenen kişisel veriler', paragraphs: <String>[
-        '· Kimlik ve iletişim verisi: e-posta adresi, görünen ad.',
-        '· İşlem güvenliği verisi: IP adresi, oturum ve giriş kayıtları, cihaz türü.',
+        '· Kimlik ve iletişim verisi: e-posta adresi, görünen ad, isteğe bağlı profil tanıtımı.',
+        '· İşlem güvenliği verisi: IP adresi, oturum ve giriş kayıtları, cihaz türü; bildirimlere izin verilmişse cihazın bildirim anahtarı.',
         '· Konum verisi: yalnızca izin verildiğinde ve yalnızca uygulama açıkken; uyarı/durum notlarında notla birlikte kaydedilir.',
-        '· Kullanıcı içeriği: yazdığın notlar, yorumlar, doluluk bildirimleri, katkı puanı ve rozetler.',
+        '· Kullanıcı içeriği: yazdığın notlar, yorumlar, doluluk bildirimleri, sorular ve cevaplar, paylaştığın rotalar ve seyirler, buluşma kayıtları, takip ve favori bağlantıları, katkı puanı ve rozetler.',
+        '· Tekne bilgisi: yalnızca Marinam\'a katılırsan teknenin adı, tipi, boyu, markası, modeli ve bağlı olduğu marina.',
+        '· Abonelik bilgisi: Koybul Premium satın alınmışsa Apple\'ın ilettiği işlem kimliği ve abonelik süresi (ödeme bilgisi işlenmez).',
         'Hesap açılmadan uygulama kullanıldığında bu verilerin hiçbiri işlenmez; yalnızca teknik sunucu kayıtları oluşur.',
       ]),
       LegalSection(heading: 'İşleme amaçları', paragraphs: <String>[
@@ -266,7 +277,8 @@ const Map<String, LegalText> _en = <String, LegalText>{
     sections: <LegalSection>[
       LegalSection(heading: 'In short', paragraphs: <String>[
         'Koybul works without an account. If you do not create one, we store no personal data about you on our servers.',
-        'Your boat details, logbook, favourites, saved routes and maintenance records stay ONLY on your phone. They are never sent to us.',
+        'Your logbook, maintenance and fuel records, favourite places, your own saved routes and your boat photo stay ONLY on your phone. They are never sent to us.',
+        'You decide what to share with the community. What you choose to share (questions, routes, voyages, your boat card and the like) is stored on our servers and visible to other users.',
         'We do not sell your data, do not use it for advertising, and use no advertising trackers.',
       ]),
       LegalSection(heading: 'Using the app without an account', paragraphs: <String>[
@@ -275,9 +287,15 @@ const Map<String, LegalText> _en = <String, LegalText>{
       ]),
       LegalSection(heading: 'Data processed if you create an account', paragraphs: <String>[
         '· Your e-mail address and account identifier. You can sign in with Google, Apple, or e-mail and password. With e-mail sign-in your password is handled by Google Firebase Authentication; it is never sent to our server and we never store it.',
-        '· Your display name. By default it is "Kaptan" plus a short number; you can change it. It is visible to everyone next to your notes and reviews.',
+        '· Your display name. By default it is "Kaptan" plus a short number; you can change it. It is visible to everyone on your profile and next to everything you share.',
+        '· Profile details: the short bio and years of sailing experience you may choose to add. Your profile is visible to other members.',
         '· The captain notes, reviews and occupancy reports you write, and their timestamps.',
         '· Your contribution points, level and badges.',
+        '· What you share with the community: questions and answers, routes and voyages you share (start and end names, distance, duration, date), meetups you create or register for. These are visible to other users.',
+        '· Your social connections: captains you follow, boats you favourite, your likes, and users you block. Your block list is visible only to you.',
+        '· Your boat card — only if you join My Marina: the boat\'s name, type, length, brand, model, build year, home marina and, if you write one, its story. You choose separately whether your boat name is listed and whether technical details are shared.',
+        '· If you allow notifications: your device\'s push token, operating system and app version, language setting and notification preferences.',
+        '· If you buy Koybul Premium: the transaction identifier, product and expiry date that Apple sends us. Your card or payment details NEVER reach us; Apple handles the payment.',
         '· Session records: device type, IP address and sign-in time. These protect your account against theft.',
       ]),
       LegalSection(heading: 'Location data', paragraphs: <String>[
@@ -287,11 +305,10 @@ const Map<String, LegalText> _en = <String, LegalText>{
         'There is NO continuous location tracking. The app does not follow you in the background or while closed.',
       ]),
       LegalSection(heading: 'Data that stays on your phone', paragraphs: <String>[
-        '· Boat details (length, draft, brand, type)',
+        '· Your boat photo and draft; and, unless you join My Marina, the rest of your boat details',
         '· Logbook entries and voyage records',
-        '· Favourites and saved routes',
-        '· Maintenance records and checklists',
-        '· Language preference',
+        '· Favourite places and your own saved routes',
+        '· Maintenance and fuel records, checklists',
         'If this data is deleted from your phone it cannot be recovered; we hold no copy.',
       ]),
       LegalSection(heading: 'Who we share data with', paragraphs: <String>[
@@ -299,19 +316,22 @@ const Map<String, LegalText> _en = <String, LegalText>{
         '· Mapbox: delivers map imagery directly to your phone, and in doing so sees your IP address and the area you are viewing.',
         '· MET Norway (Norwegian Meteorological Institute): provides the forecast. Our server makes the request and rounds the coordinate to roughly 1 kilometre; your identity is not sent.',
         '· OpenStreetMap and OpenSeaMap: only in the browser version, they serve the map and seamark layers and in doing so see your IP address and the area you are viewing.',
+        '· Google (Firebase Cloud Messaging) and Apple (push notification service): deliver notifications to your device if you allowed them.',
+        '· Apple (App Store): processes subscription payments and tells us your subscription status.',
+        '· Sentry: receives a technical crash report if the app crashes. Your name, e-mail and location are not attached.',
         '· Server and database hosting providers.',
         'We share data with no one else. If legally compelled, we share only what is required.',
       ]),
       LegalSection(heading: 'How long we keep it', paragraphs: <String>[
         'Account data is kept for as long as your account exists.',
-        'Notes and reviews you write stay published until you delete them. Some note types (such as status notes) expire on their own.',
+        'Notes, reviews and the other content you share with the community stay published until you delete them. Some note types (such as status notes) expire on their own.',
         'Access logs (IP address and request time) are kept to operate the service and to detect abuse.',
         'SECURITY AUDIT RECORDS: significant account events (sign-in, permission change, account deletion) are written to a separate audit record that includes the IP address. Those records are retained even AFTER an account is deleted, so that abuse can be investigated and legal obligations met. You may request their erasure; we will assess the request to the extent the law allows.',
       ]),
       LegalSection(heading: 'Your rights and deleting your account', paragraphs: <String>[
         'You can delete your account at any time from inside the app: Profile tab, Account section, "Delete my account".',
         'Deleting your account removes your identifying data and ends your sessions on every device. Security audit records (event time and IP address) are retained as described above.',
-        'Notes and reviews you wrote earlier may remain published for the safety of other captains, but they are disconnected from you. If you want a note removed entirely, delete it yourself first or write to us.',
+        'Notes, reviews, questions, answers and routes you shared earlier may remain published for the safety and benefit of other captains, but they are disconnected from you. If you want something removed entirely, delete it yourself before deleting your account, or write to us.',
         'To access, correct or erase your personal data: $kLegalContact',
       ]),
       LegalSection(heading: 'Children', paragraphs: <String>[
