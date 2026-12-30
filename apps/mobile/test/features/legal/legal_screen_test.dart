@@ -1,3 +1,4 @@
+import 'package:dockly_mobile/features/legal/data/legal_content.dart';
 import 'package:dockly_mobile/features/legal/presentation/legal_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,7 +24,9 @@ void main() {
     expect(find.text('Kullanım Koşulları'), findsOneWidget);
     // Yalnız önek aramak yetmez: '%s' gibi yanlış bir yer tutucu
     // kullanılsaydı önek yine eşleşir, tarih hiç basılmazdı (CI dersi).
-    expect(find.text('Son güncelleme: 2026-08-11'), findsOneWidget);
+    // Tarih SABİTTEN okunur (CI dersi 2026-12-30): elle yazılmış tarih,
+    // yasal metin her güncellendiğinde bu testi boş yere kırıyordu.
+    expect(find.text('Son güncelleme: $kLegalUpdated'), findsOneWidget);
   });
 
   testWidgets('belgeye dokununca tam metin açılır (çevrimdışı, ağ yok)',
