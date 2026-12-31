@@ -20,6 +20,10 @@ dependencies:
   # sunucuda. Sürümler Flutter 3.27 (Dart 3.6) ile uyumlu ailede sabitlenir.
   firebase_core: ^3.10.0
   firebase_auth: ^5.4.0
+  # YERLİ GOOGLE GİRİŞİ (saha hatası 2026-12-31): mobilde web yönlendirmeli
+  # akış "missing initial state" çıkmazına düşebiliyordu. Bu paket Google'ın
+  # kendi hesap seçicisini açar; dönen kimlik Firebase'e verilir.
+  google_sign_in: ^6.2.2
   # PUSH BİLDİRİMLERİ (kurucu onayı 2026-10-27): FCM köprüsü — cihaz tokenı
   # ve ön plan sunumu. firebase_core 3.x ailesiyle uyumlu sürüm.
   firebase_messaging: ^15.2.0

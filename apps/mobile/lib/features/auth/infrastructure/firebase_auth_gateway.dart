@@ -1,7 +1,9 @@
 import 'package:dockly_core/dockly_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:google_sign_in/google_sign_in.dart';
 
+import '../../../core/firebase_options.dart';
 import '../domain/auth_gateway.dart';
 
 /// Gerçek Firebase kimlik köprüsü (docs/23 §3, docs/26 §8).
@@ -16,6 +18,14 @@ class FirebaseAuthGateway implements AuthGateway {
 
   final FirebaseAuth _auth;
 
+  /// Yerli Google girişi (yalnız mobil). Tembel kurulur: web'de ve testlerde
+  /// platform kanalına hiç dokunulmaz.
+  GoogleSignIn? _googleSignIn;
+  GoogleSignIn get _google => _googleSignIn ??= GoogleSignIn(
+        clientId: mooriraFirebaseOptionsIos?.iosClientId,
+        scopes: const <String>['email'],
+      );
+
   @override
   String? get currentEmail => _auth.currentUser?.email;
 
@@ -24,11 +34,17 @@ class FirebaseAuthGateway implements AuthGateway {
     switch (kind) {
       case AuthProviderKind.google:
         return _guard(() async {
-          // Web: popup akışı. MOBİL (mağaza fazı): sistem sayfalı sağlayıcı
-          // akışı — firebase_auth signInWithProvider ek eklenti istemez.
+          // Web: popup akışı. MOBİL: YERLİ Google girişi.
+          // SAHA HATASI (2026-12-31): signInWithProvider girişi
+          // moorira.firebaseapp.com üzerindeki web yönlendirmesiyle yapıyordu;
+          // tarayıcı oturum deposu araya giren bir uygulama geçişinde
+          // (Google'ın "sen misin?" onayı gibi) kaybolunca kullanıcı
+          // "Unable to process request due to missing initial state" yazan
+          // çıkmaz bir sayfada kalıyordu. Yerli akışta web yönlendirmesi ve
+          // oturum deposu yoktur — hata sınıfı tümüyle ortadan kalkar.
           final UserCredential cred = kIsWeb
               ? await _auth.signInWithPopup(GoogleAuthProvider())
-              : await _auth.signInWithProvider(GoogleAuthProvider());
+              : await _signInWithGoogleNative();
           return _idTokenOf(cred);
         });
       case AuthProviderKind.apple:
@@ -55,6 +71,21 @@ class FirebaseAuthGateway implements AuthGateway {
         throw const UnexpectedFailure(
             'E-posta girişi için signInWithEmail kullanılır.');
     }
+  }
+
+  /// Google hesap seçicisini açar, dönen kimlikle Firebase'e girer.
+  Future<UserCredential> _signInWithGoogleNative() async {
+    final GoogleSignInAccount? account = await _google.signIn();
+    if (account == null) {
+      // Kullanıcı pencereyi kapattı — web akışıyla aynı mesaj.
+      throw const AuthFailure('Google penceresi kapatıldı — tekrar deneyin.');
+    }
+    final GoogleSignInAuthentication tokens = await account.authentication;
+    final OAuthCredential credential = GoogleAuthProvider.credential(
+      idToken: tokens.idToken,
+      accessToken: tokens.accessToken,
+    );
+    return _auth.signInWithCredential(credential);
   }
 
   @override
@@ -92,6 +123,12 @@ class FirebaseAuthGateway implements AuthGateway {
       await _auth.signOut();
     } catch (_) {
       // Sağlayıcı çıkışı en-iyi-çaba: yerel oturum temizliği her durumda yapılır.
+    }
+    if (!kIsWeb) {
+      try {
+        // Sonraki girişte hesap seçici yeniden sorulsun (en-iyi-çaba).
+        await _google.signOut();
+      } catch (_) {}
     }
   }
 
